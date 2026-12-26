@@ -23,6 +23,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Build EXE (GUI + CLI)
+        env:
+          PYTHONIOENCODING: utf-8
         run: python build_exe.py --all
 
       - name: Create release archive
