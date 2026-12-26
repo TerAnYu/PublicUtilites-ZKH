@@ -1,0 +1,42 @@
+# Учётные данные
+.env
+send.cmd
+clean.cmd
+
+# Логи
+*.log
+
+# HAR-архивы (содержат реальные данные трафика)
+*.har
+
+# Adobe Illustrator
+*.ai
+
+# Qwen Code
+.qwen/
+.qwen
+
+# Виртуальное окружение
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.spec
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

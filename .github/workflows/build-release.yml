@@ -1,0 +1,43 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build EXE (GUI + CLI)
+        run: python build_exe.py --all
+
+      - name: Create release archive
+        shell: cmd
+        run: |
+          del dist\.env 2>nul
+          cd dist && tar -a -c -f ..\zhkh_meters.zip * && cd ..
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            zhkh_meters.zip
+            dist/zhkh_meters_gui.exe
+            dist/zhkh_meters_cli.exe
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
